@@ -1,0 +1,49 @@
+# --- Build outputs / IDE ---
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.apk
+*.aab
+
+# --- Secrets / signing (never commit) ---
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+service-account*.json
+*-adminsdk-*.json
+.env
+.env.*
+firebase-config.txt
+
+# --- Firebase CLI cache ---
+.firebase/
+firebase-debug*.log
+database-debug.log
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Legacy Unity (removed) ---
+UnityGame/
+Android/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,276 @@
+{
+  "games_per_pair": 2000,
+  "results": {
+    "PPO vs DQN": {
+      "win_rate": 0.653,
+      "wins": 1306,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.6321,
+        0.6739
+      ],
+      "avg_turns": 30.141
+    },
+    "PPO vs Heuristic": {
+      "win_rate": 0.599,
+      "wins": 1198,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.5775,
+        0.6205
+      ],
+      "avg_turns": 29.859
+    },
+    "PPO vs Random cards": {
+      "win_rate": 0.7475,
+      "wins": 1495,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.7285,
+        0.7665
+      ],
+      "avg_turns": 32.7035
+    },
+    "PPO vs No cards": {
+      "win_rate": 0.817,
+      "wins": 1634,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.8001,
+        0.8339
+      ],
+      "avg_turns": 32.819
+    },
+    "DQN vs PPO": {
+      "win_rate": 0.329,
+      "wins": 658,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.3084,
+        0.3496
+      ],
+      "avg_turns": 30.129
+    },
+    "DQN vs Heuristic": {
+      "win_rate": 0.4385,
+      "wins": 877,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.4168,
+        0.4602
+      ],
+      "avg_turns": 33.3355
+    },
+    "DQN vs Random cards": {
+      "win_rate": 0.6035,
+      "wins": 1207,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.5821,
+        0.6249
+      ],
+      "avg_turns": 38.1905
+    },
+    "DQN vs No cards": {
+      "win_rate": 0.6735,
+      "wins": 1347,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.6529,
+        0.6941
+      ],
+      "avg_turns": 41.8845
+    },
+    "Heuristic vs PPO": {
+      "win_rate": 0.419,
+      "wins": 838,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.3974,
+        0.4406
+      ],
+      "avg_turns": 29.211
+    },
+    "Heuristic vs DQN": {
+      "win_rate": 0.575,
+      "wins": 1150,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.5533,
+        0.5967
+      ],
+      "avg_turns": 32.98
+    },
+    "Heuristic vs Random cards": {
+      "win_rate": 0.669,
+      "wins": 1338,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.6484,
+        0.6896
+      ],
+      "avg_turns": 36.134
+    },
+    "Heuristic vs No cards": {
+      "win_rate": 0.7725,
+      "wins": 1545,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.7541,
+        0.7909
+      ],
+      "avg_turns": 36.7885
+    },
+    "Random cards vs PPO": {
+      "win_rate": 0.254,
+      "wins": 508,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.2349,
+        0.2731
+      ],
+      "avg_turns": 31.972
+    },
+    "Random cards vs DQN": {
+      "win_rate": 0.3885,
+      "wins": 777,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.3671,
+        0.4099
+      ],
+      "avg_turns": 37.7475
+    },
+    "Random cards vs Heuristic": {
+      "win_rate": 0.3265,
+      "wins": 653,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.3059,
+        0.3471
+      ],
+      "avg_turns": 35.7495
+    },
+    "Random cards vs No cards": {
+      "win_rate": 0.6005,
+      "wins": 1201,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.579,
+        0.622
+      ],
+      "avg_turns": 45.8555
+    },
+    "No cards vs PPO": {
+      "win_rate": 0.185,
+      "wins": 370,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.168,
+        0.202
+      ],
+      "avg_turns": 33.563
+    },
+    "No cards vs DQN": {
+      "win_rate": 0.3255,
+      "wins": 651,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.305,
+        0.346
+      ],
+      "avg_turns": 41.3305
+    },
+    "No cards vs Heuristic": {
+      "win_rate": 0.213,
+      "wins": 426,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.1951,
+        0.2309
+      ],
+      "avg_turns": 37.238
+    },
+    "No cards vs Random cards": {
+      "win_rate": 0.398,
+      "wins": 796,
+      "draws": 0,
+      "games": 2000,
+      "ci95": [
+        0.3765,
+        0.4195
+      ],
+      "avg_turns": 46.479
+    }
+  },
+  "action_usage": {
+    "PPO": {
+      "pass": 88485,
+      "trap+6": 9079,
+      "reroll": 7932,
+      "ladder_boost": 7869,
+      "shield": 5488,
+      "trap+5": 458,
+      "trap+1": 10,
+      "trap+4": 6,
+      "trap+2": 19,
+      "trap+3": 23
+    },
+    "DQN": {
+      "trap+5": 7444,
+      "pass": 84918,
+      "reroll": 8870,
+      "ladder_boost": 8399,
+      "trap+4": 644,
+      "shield": 5036,
+      "trap+3": 340,
+      "trap+1": 777,
+      "trap+6": 402,
+      "trap+2": 260
+    },
+    "Heuristic": {
+      "pass": 142379,
+      "ladder_boost": 9095,
+      "trap+4": 5441,
+      "reroll": 6954,
+      "shield": 4216,
+      "trap+2": 63,
+      "trap+3": 1349,
+      "trap+1": 20
+    },
+    "Random cards": {
+      "pass": 23693,
+      "reroll": 10177,
+      "ladder_boost": 10179,
+      "trap+6": 1911,
+      "shield": 5295,
+      "trap+5": 2045,
+      "trap+1": 1203,
+      "trap+3": 2054,
+      "trap+2": 1808,
+      "trap+4": 1088
+    },
+    "No cards": {
+      "pass": 328162
+    }
+  }
+}
