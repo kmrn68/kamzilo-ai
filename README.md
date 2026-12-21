@@ -49,13 +49,22 @@ Round-robin, 2,000 games per pairing, seats alternating; score = win rate of the
 | **Random cards** | 25.4% | 38.9% | 32.6% | — | 60.1% |
 | **No cards** | 18.5% | 32.6% | 21.3% | 39.8% | — |
 
+<p align="center"><img src="docs/tournament.png" width="70%"></p>
+
 **PPO is the strongest player**: it beats DQN 65% and the hand-written heuristic 60%.
 DQN with the same network and inputs stayed below the heuristic (44%).
 A key lesson: with only 42 raw inputs both algorithms stayed below the heuristic; adding explicit
 features (landing value, reroll value) let PPO pass the heuristic in under 1M steps.
 In the game, DQN plays the *Medium* level and PPO the *Hard* and *Expert* levels.
 
-Training curves: [`AI/models/ppo_log.csv`](AI/models/ppo_log.csv), [`AI/models/dqn_log.csv`](AI/models/dqn_log.csv) · full table: [docs/AI_Evaluation.md](docs/AI_Evaluation.md)
+### Training curves
+
+<p align="center"><img src="docs/training_curves.png" width="85%"></p>
+
+Win rate against the heuristic player, measured at checkpoints during self-play training.
+PPO passes the heuristic early and stays above it; DQN stays below.
+
+Raw logs: [`AI/models/ppo_log.csv`](AI/models/ppo_log.csv), [`AI/models/dqn_log.csv`](AI/models/dqn_log.csv) · full table: [docs/AI_Evaluation.md](docs/AI_Evaluation.md)
 
 ## Run it
 
