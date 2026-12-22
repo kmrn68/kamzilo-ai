@@ -1,6 +1,6 @@
 # Snadrix — AI for Snakes & Ladders with cards
 
-**▶ Play it:** https://snadrix.web.app (Android app + web/PWA)
+**▶ Play it:** https://kamzilo.web.app (Android app + web/PWA)
 
 Snadrix is a Snakes & Ladders game with special cards (Shield, Reroll, Ladder Boost, Trap).
 The dice are fair, so the only real decisions are **when and where to play cards**.
