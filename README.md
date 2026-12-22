@@ -190,3 +190,4 @@ Design details (Persian): [docs/Table_Games_AI.md](docs/Table_Games_AI.md) · ru
 
 Copyright © 2026 Kamran Keshavarz. **All rights reserved.** Kamzilo, Snadrix, Ticrix, Dotrix, Ludrix and Nardex
 are names of this project, and the logos are its artwork. The code here is published for viewing only; see [LICENSE](LICENSE).
+..
