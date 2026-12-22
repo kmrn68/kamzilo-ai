@@ -1,21 +1,43 @@
-# Snadrix — AI for Snakes & Ladders with cards
+<p align="center"><img src="assets/logos/kamzilo.png" width="420" alt="Kamzilo"></p>
 
-**▶ Play it:** https://kamzilo.web.app (Android app + web/PWA)
+<h3 align="center">Many Games. One World.</h3>
 
-Snadrix is a Snakes & Ladders game with special cards (Shield, Reroll, Ladder Boost, Trap).
-The dice are fair, so the only real decisions are **when and where to play cards**.
-This repository contains the **AI side**: a Gymnasium environment, PPO and DQN agents trained
-with self-play in PyTorch, an evaluation tournament, and export to ONNX. The game apps
-(Android / Web) are not part of this repository.
+<p align="center"><b>▶ Play now: <a href="https://kamzilo.web.app">kamzilo.web.app</a></b> · Android app + web (PWA, works on iPhone) · Persian & English</p>
+
+**Kamzilo** (کامزیلو) is a collection of five classic board games, each with its own computer opponent,
+online rooms with chat, random matchmaking, player accounts, per-game levels, groups, clans and clan wars.
+This repository shows how the game AI works and holds the **Python reinforcement-learning code behind Snadrix**.
+The app itself (Android, web, online backend) is private.
 
 <p align="center">
-  <img src="screenshots/menu_snadrix.png" width="22%">
-  <img src="screenshots/game_fa.png" width="22%">
-  <img src="screenshots/game_multi.png" width="22%">
-  <img src="screenshots/online.png" width="22%">
+  <img src="screenshots/kamzilo_menu.png" width="24%">
+  <img src="screenshots/table_games.png" width="70%">
 </p>
 
-## Architecture
+## The games
+
+| | Game | What it is | Players | Computer opponent |
+|---|---|---|---|---|
+| <img src="assets/logos/snake.webp" width="90"> | **Snadrix**<br>مار و پله | Snakes & Ladders with magic cards: Shield, Reroll, Ladder Boost, Trap | 2–8 | Neural networks trained with reinforcement learning (PPO, DQN) |
+| <img src="assets/logos/dooz.webp" width="90"> | **Ticrix**<br>دوز | Gomoku-style: 9×9 board, four in a row wins | 2 | Alpha-beta search |
+| <img src="assets/logos/dots.webp" width="90"> | **Dotrix**<br>نقطه‌بازی | Dots and Boxes on a 5×5 grid: draw lines, close boxes | 2–4 | Chain rules + exact endgame solver |
+| <img src="assets/logos/ludo.webp" width="90"> | **Ludrix**<br>منچ | Ludo: a 6 to enter, exact roll to reach home, 6 rolls again | 2–4 | Move scoring with a danger estimate |
+| <img src="assets/logos/backgammon.webp" width="90"> | **Nardex**<br>تخته نرد | Backgammon, multi-round matches with gammons | 2 | Position evaluation + one-roll lookahead |
+
+Every game has four levels (Easy, Medium, Hard, Expert), can be played against the computer, on one phone, or online.
+Online, all phones run the same game from a shared random seed and only the players' decisions are sent,
+so Android and web players play together. If a player drops, the computer takes over their seat.
+
+## How the AI works
+
+### Snadrix: reinforcement learning
+
+The dice in Snakes & Ladders are fair, so the only real decisions are **when and where to play cards**.
+A policy network learns this by playing millions of games against itself, and is then exported to ONNX
+and run on the phone (ONNX Runtime) and in the browser (a small pure-JS inference engine), fully offline.
+Two algorithms were trained and compared; PPO won and plays the Hard and Expert levels, DQN plays Medium.
+
+### Architecture
 
 ```
 Python (PyTorch, Gymnasium)                      Game apps (not in this repo)
@@ -36,7 +58,7 @@ Python (PyTorch, Gymnasium)                      Game apps (not in this repo)
 
 Details: [docs/AI_Design.md](docs/AI_Design.md) · rules: [docs/Game_Rules.md](docs/Game_Rules.md)
 
-## Results: PPO vs DQN
+### Results: PPO vs DQN
 
 PPO trained 4M steps (~10 min CPU), DQN 1.2M steps (~13 min CPU), both with self-play.
 Round-robin, 2,000 games per pairing, seats alternating; score = win rate of the row player (±2.2 pts, 95% CI).
@@ -57,7 +79,7 @@ A key lesson: with only 42 raw inputs both algorithms stayed below the heuristic
 features (landing value, reroll value) let PPO pass the heuristic in under 1M steps.
 In the game, DQN plays the *Medium* level and PPO the *Hard* and *Expert* levels.
 
-### Training curves
+#### Training curves
 
 <p align="center"><img src="docs/training_curves.png" width="85%"></p>
 
@@ -66,7 +88,7 @@ PPO passes the heuristic early and stays above it; DQN stays below.
 
 Raw logs: [`AI/models/ppo_log.csv`](AI/models/ppo_log.csv), [`AI/models/dqn_log.csv`](AI/models/dqn_log.csv) · full table: [docs/AI_Evaluation.md](docs/AI_Evaluation.md)
 
-## Run it
+### Run the training code
 
 ```bash
 cd AI
@@ -77,7 +99,17 @@ python -m training.export_onnx    # -> models/snake_ladder_{ppo,dqn}.onnx
 pytest tests                      # rules tests
 ```
 
+## The other four games: search and heuristics
+
+These games use classic game-AI techniques, not trained networks. None of them looks at future dice.
+
+- **Ticrix (دوز):** alpha-beta search over the most promising cells, scored by open lines of 1–3 stones. Search depth grows with the level (1, 3, 6 plies at Medium, Hard, Expert).
+- **Dotrix (نقطه‌بازی):** takes free boxes, avoids drawing the third side of a box, and in two-player endgames solves the rest of the game exactly. The Expert level keeps control of long chains by giving away the last two boxes.
+- **Ludrix (منچ):** scores each legal move by progress, entering, reaching home, captures, freeing the start cell, and how many opponents sit 1–6 cells behind the piece before and after the move.
+- **Nardex (تخته نرد):** evaluates positions (pip count, made points and primes, checkers on the bar, blots weighted by how many of the 36 rolls can hit them, separate race play). Expert also looks one roll ahead: the opponent's best reply to each of the 21 possible rolls.
+- **Levels:** easier levels play a random move some of the time (100%, 30%, 6%, 0% from Easy to Expert) on top of a shallower search.
+
 ## License
 
-Copyright © 2026 Kamran Keshavarz. **All rights reserved.** The code is published for viewing only;
-see [LICENSE](LICENSE). "Snadrix" is the name of this game.
+Copyright © 2026 Kamran Keshavarz. **All rights reserved.** Kamzilo, Snadrix, Ticrix, Dotrix, Ludrix and Nardex
+are names of this project, and the logos are its artwork. The code here is published for viewing only; see [LICENSE](LICENSE).
