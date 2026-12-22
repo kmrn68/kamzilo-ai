@@ -1,0 +1,107 @@
+{
+ "what": "expert level with the trained model against the hand-written expert it replaced, in the web app's own code; level HARD where noted. Fair share is 1/players. Ticrix games start with a random first stone, Dotrix games with four random lines.",
+ "training_games": {
+  "nardex": 1172250,
+  "ludrix": 1368000,
+  "ticrix": 171545,
+  "dotrix": 1116000
+ },
+ "nardex": [
+  {
+   "players": 2,
+   "level": "EXPERT",
+   "games": 600,
+   "wins": 458,
+   "score": 0.7633,
+   "ci95": 0.034
+  }
+ ],
+ "ludrix": [
+  {
+   "players": 2,
+   "level": "EXPERT",
+   "games": 10000,
+   "wins": 6101,
+   "draws": 0,
+   "score": 0.6101,
+   "ci95": 0.0096
+  },
+  {
+   "players": 3,
+   "level": "EXPERT",
+   "games": 6000,
+   "wins": 2528,
+   "draws": 0,
+   "score": 0.4213,
+   "ci95": 0.0125
+  },
+  {
+   "players": 4,
+   "level": "EXPERT",
+   "games": 6000,
+   "wins": 2112,
+   "draws": 0,
+   "score": 0.352,
+   "ci95": 0.0121
+  },
+  {
+   "players": 2,
+   "level": "HARD",
+   "games": 6000,
+   "wins": 3661,
+   "draws": 0,
+   "score": 0.6102,
+   "ci95": 0.0123
+  }
+ ],
+ "ticrix": [
+  {
+   "players": 2,
+   "level": "EXPERT",
+   "games": 400,
+   "wins": 241,
+   "draws": 0,
+   "score": 0.6025,
+   "ci95": 0.048
+  }
+ ],
+ "dotrix": [
+  {
+   "players": 2,
+   "level": "EXPERT",
+   "games": 300,
+   "wins": 239,
+   "draws": 0,
+   "score": 0.7967,
+   "ci95": 0.0455
+  },
+  {
+   "players": 3,
+   "level": "EXPERT",
+   "games": 600,
+   "wins": 311,
+   "draws": 20,
+   "score": 0.5294,
+   "ci95": 0.0399
+  }
+ ],
+ "ticrix_without_network": {
+  "note": "same search with the network switched off",
+  "games": 200,
+  "wins": 20,
+  "score": 0.1
+ },
+ "dotrix_four_players": {
+  "note": "not better than the hand-written player, so that one still plays",
+  "EXPERT": {
+   "games": 400,
+   "wins": 96,
+   "draws": 11
+  },
+  "HARD": {
+   "games": 1500,
+   "wins": 371,
+   "draws": 80
+  }
+ }
+}

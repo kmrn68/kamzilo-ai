@@ -6,7 +6,7 @@
 
 **Kamzilo** (کامزیلو) is a collection of five classic board games, each with its own computer opponent,
 online rooms with chat, random matchmaking, player accounts, per-game levels, groups, clans and clan wars.
-This repository shows how the game AI works and holds the **Python reinforcement-learning code behind Snadrix**.
+This repository shows how the game AI works and holds the **Python reinforcement-learning code behind all five games**.
 The app itself (Android, web, online backend) is private.
 
 <p align="center">
@@ -19,10 +19,10 @@ The app itself (Android, web, online backend) is private.
 | | Game | What it is | Players | Computer opponent |
 |---|---|---|---|---|
 | <img src="assets/logos/snake.webp" width="90"> | **Snadrix**<br>مار و پله | Snakes & Ladders with magic cards: Shield, Reroll, Ladder Boost, Trap | 2–8 | Neural networks trained with reinforcement learning (PPO, DQN) |
-| <img src="assets/logos/dooz.webp" width="90"> | **Ticrix**<br>دوز | Gomoku-style: 9×9 board, four in a row wins | 2 | Alpha-beta search |
-| <img src="assets/logos/dots.webp" width="90"> | **Dotrix**<br>نقطه‌بازی | Dots and Boxes on a 5×5 grid: draw lines, close boxes | 2–4 | Chain rules + exact endgame solver |
-| <img src="assets/logos/ludo.webp" width="90"> | **Ludrix**<br>منچ | Ludo: a 6 to enter, exact roll to reach home, 6 rolls again | 2–4 | Move scoring with a danger estimate |
-| <img src="assets/logos/backgammon.webp" width="90"> | **Nardex**<br>تخته نرد | Backgammon, multi-round matches with gammons | 2 | Position evaluation + one-roll lookahead |
+| <img src="assets/logos/dooz.webp" width="90"> | **Ticrix**<br>دوز | Gomoku-style: 9×9 board, four in a row wins | 2 | AlphaZero-style network + tree search |
+| <img src="assets/logos/dots.webp" width="90"> | **Dotrix**<br>نقطه‌بازی | Dots and Boxes on a 5×5 grid: draw lines, close boxes | 2–4 | Deep Q-learning + exact endgame solver |
+| <img src="assets/logos/ludo.webp" width="90"> | **Ludrix**<br>منچ | Ludo: a 6 to enter, exact roll to reach home, 6 rolls again | 2–4 | TD(λ) self-play |
+| <img src="assets/logos/backgammon.webp" width="90"> | **Nardex**<br>تخته نرد | Backgammon, multi-round matches with gammons | 2 | TD(λ) self-play (as in TD-Gammon) + one-roll lookahead |
 
 Every game has four levels (Easy, Medium, Hard, Expert), can be played against the computer, on one phone, or online.
 Online, all phones run the same game from a shared random seed and only the players' decisions are sent,
@@ -99,15 +99,29 @@ python -m training.export_onnx    # -> models/snake_ladder_{ppo,dqn}.onnx
 pytest tests                      # rules tests
 ```
 
-## The other four games: search and heuristics
+## The other four games: one trained model each
 
-These games use classic game-AI techniques, not trained networks. None of them looks at future dice.
+Each game has its own model, trained only by self-play on a 4-core CPU. The networks run offline on the phone and in the browser.
+None of them looks at future dice. Code: [`AI/table_games`](AI/table_games).
 
-- **Ticrix (دوز):** alpha-beta search over the most promising cells, scored by open lines of 1–3 stones. Search depth grows with the level (1, 3, 6 plies at Medium, Hard, Expert).
-- **Dotrix (نقطه‌بازی):** takes free boxes, avoids drawing the third side of a box, and in two-player endgames solves the rest of the game exactly. The Expert level keeps control of long chains by giving away the last two boxes.
-- **Ludrix (منچ):** scores each legal move by progress, entering, reaching home, captures, freeing the start cell, and how many opponents sit 1–6 cells behind the piece before and after the move.
-- **Nardex (تخته نرد):** evaluates positions (pip count, made points and primes, checkers on the bar, blots weighted by how many of the 36 rolls can hit them, separate race play). Expert also looks one roll ahead: the opponent's best reply to each of the 21 possible rolls.
-- **Levels:** easier levels play a random move some of the time (100%, 30%, 6%, 0% from Easy to Expert) on top of a shallower search.
+| Game | Learned with | Self-play games | Win rate vs. the earlier hand-written AI | Test games |
+|---|---|---|---|---|
+| **Nardex** | TD(λ) | 1.17 M | **76%** (±3) | 600 |
+| **Ludrix** | TD(λ) | 1.37 M | **61%** (±1) | 10,000 |
+| **Ticrix** | AlphaZero-style | 172 k | **60%** (±5) | 400 |
+| **Dotrix** | Deep Q-learning | 1.12 M | **80%** (±5) | 300 |
+
+Two players, both at Expert level, seats alternating, 95% confidence interval. Ticrix games started with a random first stone
+and Dotrix games with four random lines, so that no two games were the same.
+
+- **Nardex (تخته نرد):** the network estimates the chance to win and to win or lose a gammon, and the best position after the dice is chosen. Expert also looks one roll ahead: the opponent's best reply to each of the 21 possible rolls.
+- **Ludrix (منچ):** the network estimates every player's chance to win after each legal move. One model plays with 2, 3 and 4 players. Alone against earlier AIs it wins 42% with three players (fair share 33%) and 35% with four (fair share 25%).
+- **Ticrix (دوز):** the network suggests cells and judges positions, a Monte Carlo tree search checks them, and a separate search follows chains of forced moves. The same search without the network won only 10% of 200 games. The first player has a big advantage: the model won 84% of the games it started and 37% of the others.
+- **Dotrix (نقطه‌بازی):** the network predicts how many boxes each player will still get, and up to three lines are checked ahead. With two players the last lines are solved exactly. With three players it wins 53% (fair share 33%).
+- **Where it did not help:** with four players the Dotrix model was no better than the hand-written AI (about 25%), so the hand-written AI still plays there.
+- **Levels:** Easy plays at random. Medium and Hard use the model but make a random-style move 30% and 6% of the time. Expert makes none and searches deepest.
+
+Full numbers: [`evaluation.json`](AI/models/table_games/evaluation.json) · how to train: [`AI/table_games/README.md`](AI/table_games/README.md)
 
 ## License
 
